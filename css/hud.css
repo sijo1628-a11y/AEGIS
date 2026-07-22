@@ -1,0 +1,15 @@
+/* HUD canvas is drawn in JS (js/hud.js). This file only styles the
+   state label glow/flicker used when a new message arrives. */
+
+@keyframes hud-flicker {
+  0%   { opacity: .75; }
+  8%   { opacity: .25; }
+  16%  { opacity: .8; }
+  24%  { opacity: .4; }
+  32%  { opacity: .75; }
+  100% { opacity: .75; }
+}
+
+.hud__state[data-flicker="true"] {
+  animation: hud-flicker 420ms ease-out;
+}

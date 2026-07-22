@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AEGIS // Cyber Assistant</title>
+<meta name="description" content="Offline-first cybersecurity AI assistant with a HUD interface, voice I/O, and an embedded knowledge base." />
+
+<!-- Display / body / mono type. Self-host these later if you need a strict-offline build — see README. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/hud.css" />
+<link rel="stylesheet" href="css/chat.css" />
+</head>
+<body>
+
+<div id="app" class="app">
+
+  <!-- Top status bar -->
+  <header class="statusbar">
+    <div class="statusbar__brand">
+      <span class="statusbar__mark">AEGIS</span>
+      <span class="statusbar__tag">OFFLINE CYBER ASSISTANT</span>
+    </div>
+    <div class="statusbar__right">
+      <span class="statusbar__net" id="netStatus" data-state="online">
+        <span class="dot"></span><span class="label">ONLINE</span>
+      </span>
+      <span class="statusbar__clock" id="clock">00:00:00</span>
+    </div>
+  </header>
+
+  <main class="stage">
+
+    <!-- HUD core -->
+    <section class="hud" aria-hidden="true">
+      <canvas id="hudCanvas" class="hud__canvas"></canvas>
+      <div class="hud__state" id="hudStateLabel">IDLE</div>
+    </section>
+
+    <!-- Chat panel -->
+    <section class="chat" aria-label="Conversation">
+      <div class="chat__log" id="chatLog" role="log" aria-live="polite"></div>
+
+      <form class="chat__inputbar" id="chatForm" autocomplete="off">
+        <button type="button" class="iconbtn" id="micBtn" title="Voice input" aria-label="Toggle voice input">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+
+        <input
+          type="text"
+          id="chatInput"
+          class="chat__input"
+          placeholder="Ask AEGIS about networking, security, commands, code..."
+          maxlength="500"
+        />
+
+        <button type="button" class="iconbtn" id="speakerBtn" title="Toggle spoken replies" aria-label="Toggle spoken replies" data-on="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="4 9 8 9 12 5 12 19 8 15 4 15 4 9"/>
+            <path d="M16 8a5 5 0 0 1 0 8"/>
+            <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+          </svg>
+        </button>
+
+        <button type="submit" class="iconbtn iconbtn--primary" id="sendBtn" title="Send" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </form>
+
+      <p class="chat__hint" id="voiceHint"></p>
+    </section>
+
+  </main>
+</div>
+
+<!-- Knowledge base modules (load before brain.js) -->
+<script src="js/knowledge/cybersecurity.js"></script>
+<script src="js/knowledge/networking.js"></script>
+<script src="js/knowledge/commands.js"></script>
+<script src="js/knowledge/programming.js"></script>
+<script src="js/knowledge/identity.js"></script>
+
+<!-- Core engine -->
+<script src="js/memory.js"></script>
+<script src="js/brain.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
